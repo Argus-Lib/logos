@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argus-Lib · 单色几何字标</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#16181D;font-family:Inter,-apple-system,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:56px 36px 64px}
+  .kicker{font-size:11px;letter-spacing:3px;color:#9AA3AD;margin:0 0 12px}
+  h1{font-size:24px;font-weight:700;margin:0 0 10px;letter-spacing:-0.3px}
+  .sub{font-size:14px;line-height:1.8;color:#6B7B8C;margin:0 0 44px;max-width:700px}
+  h2{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#9AA3AD;font-weight:600;margin:0 0 14px}
+  section{margin-bottom:46px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stage{border-radius:8px;display:flex;align-items:center;justify-content:center;padding:40px;position:relative;border:1px solid #EDF0F2}
+  .stage.light{background:#F3F5F7}
+  .stage.dark{background:#16181D;border-color:#16181D}
+  .stage img{display:block;max-width:100%}
+  .stage .lbl{position:absolute;bottom:12px;left:14px;font-size:10px;letter-spacing:1.5px;color:#9AA3AD}
+  .stage.dark .lbl{color:#6E7C8C}
+  .sizes{display:flex;align-items:flex-end;gap:30px;flex-wrap:wrap;background:#F3F5F7;border:1px solid #EDF0F2;border-radius:8px;padding:30px}
+  .sz{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .sz .cap{font-size:10px;color:#9AA3AD;letter-spacing:1px}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap}
+  .sw{width:140px;border-radius:8px;overflow:hidden;border:1px solid #EDF0F2}
+  .sw i{display:block;height:56px}
+  .sw div{padding:9px 12px;font-size:11px;line-height:1.6;background:#fff}
+  .sw b{display:block;letter-spacing:0.5px}
+  .sw span{color:#6B7B8C;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  footer{border-top:1px solid #E8ECEF;padding-top:22px;font-size:12px;line-height:1.9;color:#6B7B8C}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#F0F3F5;padding:2px 6px;border-radius:4px;font-size:11px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:36px 20px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">ARGUS-LIB · V4</p>
+  <h1>单色几何字标</h1>
+  <p class="sub">按你给的参考方向定稿：同心嵌套的几何 A，等宽线条、单色、无渐变无具象元素。位图精修 + 位图矢量化出 SVG，可无限缩放、深浅底通用。</p>
+
+  <section>
+    <h2>图形标 · Monogram</h2>
+    <div class="grid">
+      <div class="stage light"><img src="svg/argus-monogram.svg" width="240" height="240" alt="浅底"><span class="lbl">LIGHT / #F3F5F7</span></div>
+      <div class="stage dark"><img src="svg/argus-monogram-reverse.svg" width="240" height="240" alt="深底反白"><span class="lbl">DARK / #16181D</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>文字组合 · Lockup</h2>
+    <div class="grid">
+      <div class="stage light"><img src="svg/argus-lockup.svg" width="300" alt="浅底组合"><span class="lbl">LIGHT</span></div>
+      <div class="stage dark"><img src="svg/argus-lockup-reverse.svg" width="300" alt="深底组合"><span class="lbl">DARK</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>小尺寸</h2>
+    <div class="sizes">
+      <div class="sz"><img src="svg/argus-monogram.svg" width="128" height="128"><span class="cap">128</span></div>
+      <div class="sz"><img src="svg/argus-monogram.svg" width="64" height="64"><span class="cap">64</span></div>
+      <div class="sz"><img src="svg/argus-monogram.svg" width="32" height="32"><span class="cap">32</span></div>
+      <div class="sz"><img src="svg/argus-monogram.svg" width="16" height="16"><span class="cap">16</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>色值</h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#16181D"></i><div><b>墨色 Ink</b><span>#16181D</span></div></div>
+      <div class="sw"><i style="background:#F5F8FF"></i><div><b>反白 Reverse</b><span>#F5F8FF</span></div></div>
+      <div class="sw"><i style="background:#9AA3AD"></i><div><b>灰 Grey</b><span>#9AA3AD</span></div></div>
+      <div class="sw"><i style="background:#F3F5F7"></i><div><b>浅底 Canvas</b><span>#F3F5F7</span></div></div>
+    </div>
+  </section>
+
+  <footer>
+    交付：<code>svg/</code>（argus-monogram / -reverse / argus-lockup / -lockup-reverse，可编辑矢量）· <code>png/</code>（图形标与组合的透明、反白、32–512px 多尺寸位图）<br>
+    文字为可编辑 SVG 文本（非描边路径），字体回退 Helvetica / Arial / sans-serif；如需换字体或改字距，直接改 <code>&lt;text&gt;</code> 属性即可。
+  </footer>
+</div>
+</body>
+</html>
